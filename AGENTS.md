@@ -18,7 +18,7 @@ Before changing schemas, GROQ, TypeGen, Visual Editing, or Studio, read the rele
 
 ## Repository layout
 
-Sanity Forge uses pnpm and Turborepo for a multilingual, multi-site content website template.
+Sanity Forge is a pnpm and Turborepo workspace for several multilingual sites that share one codebase and one Sanity dataset.
 
 - `apps/web`: Next.js App Router frontend. Routes and components live in `src/`, and Playwright tests live in `tests/e2e/`.
 - `apps/studio`: Sanity schemas, editing structure, and preview configuration.
@@ -44,19 +44,19 @@ Use pnpm 12.9.1, which provisions Node 24. If you use Corepack to start pnpm, us
 
 ## Code style
 
-Use TypeScript and React function components. Use two-space indentation, double quotes, and semicolons. Ultracite configures Oxlint and Oxfmt. Use kebab-case filenames and PascalCase component names.
+Ultracite configures Oxlint and Oxfmt; run `pnpm fix` and do not format by hand. Use kebab-case filenames and PascalCase component names.
 
 Import concrete package exports such as `@repo/blocks/hero` and respect dependency boundaries. Regenerate `schema.json` and `sanity.types.ts` rather than editing them manually.
 
 ## Tests
 
-Use Vitest for colocated `*.test.ts` and `*.test.tsx` tests. Run all tests with `pnpm test`, or one package with `pnpm --filter @repo/blocks test`. Add regression tests for changed behavior. The repository has no numeric coverage threshold.
+Use Vitest for colocated `*.test.ts` and `*.test.tsx` tests. Run all tests with `pnpm test`, or one package with `pnpm --filter @repo/blocks test`. Add regression tests for changed behavior.
 
 Run Playwright tests against the production server with `pnpm test:e2e`. Check authenticated Studio previews manually when affected.
 
 ## Commits and pull requests
 
-Use concise, action-oriented commit subjects. Explain behavior changes, link relevant issues, and report validation in pull requests. Include screenshots for visual changes. Run `pnpm verify` and commit regenerated schemas and types when they change.
+Write commit subjects in the imperative. In the pull request, say what changed and why, and list only the checks that ran. Run `pnpm verify` and commit regenerated schemas and types when they change.
 
 ## Configuration
 
