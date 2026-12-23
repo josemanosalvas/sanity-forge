@@ -30,7 +30,7 @@ const extensionRule =
   };
 
 const socialLinks = defineField({
-  description: "Add links to your social media profiles",
+  description: "Links to the site's social media profiles.",
   fields: [
     socialLink("linkedin", "LinkedIn URL"),
     socialLink("facebook", "Facebook URL"),
@@ -54,20 +54,20 @@ export const settings = defineType({
   fields: [
     siteField,
     defineField({
-      description: "The main title of the site, used in browser tabs and SEO",
+      description: "Site title, used in browser tabs and SEO.",
       name: "siteTitle",
       title: "Site Title",
       type: "internationalizedArrayString",
       validation: (rule) => rule.required(),
     }),
     defineField({
-      description: "A brief description of the site for SEO purposes",
+      description: "Short description of the site for SEO.",
       name: "siteDescription",
       title: "Site Description",
       type: "internationalizedArrayText",
     }),
     defineField({
-      description: "The logo variants used across the site",
+      description: "Logo variants used across the site.",
       fields: [
         imageWithAltField({
           description:
@@ -148,7 +148,7 @@ export const settings = defineType({
       type: "image",
     }),
     defineField({
-      description: "Primary contact email address for the site",
+      description: "Main contact email address for the site.",
       name: "contactEmail",
       title: "Contact Email",
       type: "string",

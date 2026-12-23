@@ -8,13 +8,13 @@ const featureCardIconItem = defineArrayMember({
   fields: [
     iconField,
     defineField({
-      description: "The heading text for this feature card",
+      description: "Card heading.",
       name: "title",
       title: "Title",
       type: "string",
     }),
     definePortableTextField(["block"], {
-      description: "The short description shown beneath this card's heading",
+      description: "Text below the card heading.",
       name: "richText",
     }),
   ],
@@ -34,16 +34,16 @@ const featureCardIconItem = defineArrayMember({
 
 export const featureCardsIconSchema = defineType({
   description:
-    "A grid of feature cards, each with an icon, title and description",
+    "A grid of feature cards, each with an icon, title and description.",
   fields: [
     defineField({
-      description: "Optional text that appears above the main title",
+      description: "Short label above the title.",
       name: "eyebrow",
       title: "Eyebrow",
       type: "string",
     }),
     defineField({
-      description: "The main heading for this feature section",
+      description: "Main heading for the block.",
       name: "title",
       title: "Title",
       type: "string",
@@ -53,7 +53,7 @@ export const featureCardsIconSchema = defineType({
       name: "richText",
     }),
     defineField({
-      description: "The individual feature cards to display in the grid",
+      description: "Cards shown in the grid.",
       name: "cards",
       of: [featureCardIconItem],
       title: "Cards",

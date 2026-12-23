@@ -8,22 +8,22 @@ import { languageField } from "../fields/language";
 import { siteField } from "../fields/site";
 
 const footerCreditItem = defineArrayMember({
-  description: "A short 'made with' style credit shown in the footer bar",
+  description: "A short credit in the footer bar.",
   fields: [
     defineField({
-      description: "Text before the logo, e.g. 'Powered by' or 'Hosted on'",
+      description: "Text before the logo, for example 'Powered by'.",
       name: "label",
       title: "Label",
       type: "string",
     }),
     imageWithAltField({
-      description: "Brand logo shown after the label",
+      description: "Logo shown after the label.",
       name: "logo",
       title: "Logo",
     }),
     defineField({
       description:
-        "Optional website the logo links to, e.g. the brand's homepage.",
+        "Optional website the logo links to, for example the brand's homepage.",
       name: "url",
       title: "Link",
       type: "url",
@@ -41,7 +41,7 @@ const footerCreditItem = defineArrayMember({
 });
 
 const footerColumnLink = defineArrayMember({
-  description: "A single link inside a footer column",
+  description: "A link in a footer column.",
   fields: [
     defineField({
       name: "name",
@@ -75,7 +75,7 @@ const footerColumnLink = defineArrayMember({
 });
 
 const footerColumn = defineArrayMember({
-  description: "A group of footer links shown under a shared heading",
+  description: "Footer links under one heading.",
   fields: [
     defineField({
       name: "title",
@@ -104,12 +104,12 @@ const footerColumn = defineArrayMember({
 
 /** The footer of one site in one language: one document per site and language, like the navigation. */
 export const footer = defineType({
-  description: "Footer content of a site for one language",
+  description: "Footer for one site and language.",
   fields: [
     siteField,
     languageField,
     defineField({
-      description: "Subtitle that sits beneath the logo in the footer",
+      description: "Subtitle below the footer logo.",
       name: "subtitle",
       rows: 2,
       title: "Subtitle",
@@ -130,7 +130,7 @@ export const footer = defineType({
     }),
     defineField({
       description:
-        "Credits shown on the right of the footer bar. Each has a label and a logo (e.g. 'Powered by Sanity', 'Hosted on Vercel')",
+        "Credits shown on the right of the footer bar. Each has a label and a logo, for example 'Powered by Sanity'.",
       name: "credits",
       of: [footerCreditItem],
       title: "Footer Credits",

@@ -45,7 +45,7 @@ export const imageWithAltField = ({
     fields: [
       defineField({
         description:
-          "The text that describes the image for screen readers and search engines",
+          "Describe the image for screen readers and search engines.",
         name: "alt",
         title: "Alt Text",
         type: "string",
@@ -78,7 +78,7 @@ export const logoLinkItem = (name: string) =>
       }),
       defineField({
         description:
-          "Optional link opened when a visitor clicks this logo, for example the brand's website",
+          "Optional link for the logo, for example the brand's website.",
         name: "url",
         title: "Link URL",
         type: "customUrl",

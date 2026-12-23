@@ -22,8 +22,7 @@ export const button = defineType({
       type: "string",
     }),
     defineField({
-      description:
-        "The text that appears on the button, like 'Learn More' or 'Get Started'",
+      description: "Button text, for example 'Learn More'.",
       name: "text",
       title: "Button Text",
       type: "string",

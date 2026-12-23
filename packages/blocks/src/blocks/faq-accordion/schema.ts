@@ -26,19 +26,19 @@ export const faqAccordionSchema = defineType({
       description: "Optional link below the questions.",
       fields: [
         defineField({
-          description: "The text to display for the link",
+          description: "Link text.",
           name: "title",
           title: "Link Title",
           type: "string",
         }),
         defineField({
-          description: "A brief description of where the link leads to",
+          description: "Short text saying where the link leads.",
           name: "description",
           title: "Link Description",
           type: "string",
         }),
         defineField({
-          description: "The destination URL for the link",
+          description: "Link destination.",
           name: "url",
           title: "URL",
           type: "customUrl",
@@ -57,7 +57,7 @@ export const faqAccordionSchema = defineType({
           fields: [
             defineField({
               description:
-                'The label shown in the left-hand category list (for example "Components" or "Pricing")',
+                'Label in the category list on the left, for example "Pricing".',
               name: "title",
               title: "Category Title",
               type: "string",

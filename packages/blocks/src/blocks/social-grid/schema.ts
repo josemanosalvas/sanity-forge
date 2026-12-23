@@ -28,8 +28,7 @@ const socialGridItem = defineArrayMember({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      description:
-        'The name shown at the bottom of the card, for example "Reddit" or "X [Twitter]"',
+      description: 'Name at the bottom of the card, for example "Reddit".',
       name: "label",
       title: "Label",
       type: "string",
@@ -41,8 +40,7 @@ const socialGridItem = defineArrayMember({
       title: "Logo",
     }),
     defineField({
-      description:
-        "Where visitors go when they click this card, for example your community's profile page",
+      description: "Where the card links to, for example a profile page.",
       name: "url",
       title: "Link URL",
       type: "customUrl",
@@ -67,15 +65,14 @@ export const socialGridSchema = defineType({
   description: "A heading and a row of cards linking to social profiles.",
   fields: [
     defineField({
-      description:
-        'Short label shown in a pill above the title, for example "Socials"',
+      description: 'Short label above the title, for example "Socials".',
       name: "eyebrow",
       title: "Eyebrow",
       type: "string",
     }),
     defineField({
       description:
-        'The main heading for this section, for example "Join our community"',
+        'Main heading for the block, for example "Join our community".',
       name: "title",
       title: "Title",
       type: "string",
@@ -88,7 +85,7 @@ export const socialGridSchema = defineType({
       type: "text",
     }),
     defineField({
-      description: "Add the social platform cards to display in the row",
+      description: "Cards shown in the row.",
       name: "socials",
       of: [socialGridItem],
       title: "Social Cards",

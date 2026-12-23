@@ -15,20 +15,20 @@ export const videoFeatureSchema = defineType({
       type: "string",
     }),
     defineField({
-      description: "The large text shown above the video",
+      description: "Heading above the video.",
       name: "title",
       title: "Title",
       type: "string",
     }),
     definePortableTextField(["block"], {
-      description: "The supporting paragraph shown beneath the title",
+      description: "Paragraph below the title.",
       name: "richText",
     }),
     muxVideoEmbedField({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      description: "Optional line of text shown underneath the video",
+      description: "Optional line below the video.",
       name: "caption",
       title: "Caption",
       type: "string",

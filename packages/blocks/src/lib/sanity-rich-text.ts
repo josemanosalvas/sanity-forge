@@ -73,7 +73,8 @@ const richTextMembers = [
   defineArrayMember({
     fields: [
       defineField({
-        description: "Describe the image for screen readers and search engines",
+        description:
+          "Describe the image for screen readers and search engines.",
         name: "alt",
         title: "Alternative Text",
         type: "string",

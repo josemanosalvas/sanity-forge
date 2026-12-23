@@ -9,7 +9,7 @@ import { languageField } from "../fields/language";
 import { siteField } from "../fields/site";
 
 const navigationLink = defineArrayMember({
-  description: "Individual navigation link with name and URL",
+  description: "A link in the menu.",
   fields: [
     defineField({
       description: "Text displayed for this navigation link.",
@@ -44,7 +44,7 @@ const navigationLink = defineArrayMember({
 });
 
 const navigationColumnLink = defineArrayMember({
-  description: "A link within a navigation column",
+  description: "A link in a navigation column.",
   fields: [
     iconField,
     defineField({
@@ -54,7 +54,7 @@ const navigationColumnLink = defineArrayMember({
       type: "string",
     }),
     defineField({
-      description: "Short text shown under the link in the menu",
+      description: "Short text below the link in the menu.",
       name: "description",
       title: "Description",
       type: "string",
@@ -87,17 +87,16 @@ const navigationColumnLink = defineArrayMember({
 });
 
 const navigationColumn = defineArrayMember({
-  description: "A column of navigation links with an optional title",
+  description: "A column of links with an optional title.",
   fields: [
     defineField({
-      description:
-        "The heading text displayed above this group of navigation links",
+      description: "Heading above the links in this column.",
       name: "title",
       title: "Column Title",
       type: "string",
     }),
     defineField({
-      description: "The list of navigation links to display in this column",
+      description: "Links in this column.",
       name: "links",
       of: [navigationColumnLink],
       title: "Column Links",
@@ -124,7 +123,7 @@ const navigationColumn = defineArrayMember({
  * language links to that language's pages and is published on its own.
  */
 export const navigation = defineType({
-  description: "Configure the main navigation of a site for one language",
+  description: "Main navigation for one site and language.",
   fields: [
     siteField,
     languageField,

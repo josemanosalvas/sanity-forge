@@ -38,7 +38,7 @@ export const ctaSchema = defineType({
           type: "string",
         }),
         defineField({
-          description: "Add the partner or brand logos to display in the grid",
+          description: "Logos shown in the grid.",
           name: "logos",
           of: [usedByTeamsLogo],
           title: "Logos",

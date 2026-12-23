@@ -33,7 +33,7 @@ export const subscribeNewsletterSchema = defineType({
       fields: [
         defineField({
           description:
-            'The small uppercase label above the quote, for example "Testimonials"',
+            'Short label above the quote, for example "Testimonials".',
           name: "eyebrow",
           title: "Eyebrow",
           type: "string",
@@ -46,14 +46,14 @@ export const subscribeNewsletterSchema = defineType({
         }),
         defineField({
           description:
-            'The full name of the person giving the testimonial, for example "Jane Doe"',
+            'Full name of the person quoted, for example "Jane Doe".',
           name: "authorName",
           title: "Author Name",
           type: "string",
         }),
         defineField({
           description:
-            'The job title and company of the person, for example "CEO at Acme Inc"',
+            'Job title and company of the person, for example "CEO at Acme Inc".',
           name: "authorRole",
           title: "Author Role",
           type: "string",

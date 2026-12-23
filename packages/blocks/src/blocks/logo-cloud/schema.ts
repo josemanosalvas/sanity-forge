@@ -8,7 +8,7 @@ const logoCloudItem = logoLinkItem("logoCloudItem");
 export const logoCloudSchema = defineType({
   fields: [
     defineField({
-      description: "Add the partner or brand logos to display in the row",
+      description: "Logos shown in the row.",
       name: "logos",
       of: [logoCloudItem],
       title: "Logos",

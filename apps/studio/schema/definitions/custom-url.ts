@@ -14,8 +14,7 @@ import {
 const linkableTypes = [{ type: "page" }];
 
 export const customUrl = defineType({
-  description:
-    "Configure a link that can point to either an internal page or external website",
+  description: "A link to an internal page or an external website.",
   fields: [
     defineField({
       description:

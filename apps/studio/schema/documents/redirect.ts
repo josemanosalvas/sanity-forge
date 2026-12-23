@@ -114,7 +114,7 @@ export const redirect = defineType({
   fields: [
     siteField,
     defineField({
-      description: "Enable or disable this redirect",
+      description: "Turn the redirect on or off.",
       initialValue: "active",
       name: "status",
       options: {
@@ -128,7 +128,7 @@ export const redirect = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      description: "The path to redirect from",
+      description: "Path to redirect from.",
       name: "source",
       options: {
         isUnique: () => true,
@@ -140,7 +140,7 @@ export const redirect = defineType({
       ],
     }),
     defineField({
-      description: "The path to redirect to",
+      description: "Path to redirect to.",
       name: "destination",
       options: {
         isUnique: () => true,
@@ -153,7 +153,7 @@ export const redirect = defineType({
     }),
     defineField({
       description:
-        "Whether this is a permanent (308) or temporary (307) redirect",
+        "Whether the redirect is permanent (308) or temporary (307).",
       initialValue: "true",
       name: "permanent",
       options: {
