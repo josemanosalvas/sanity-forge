@@ -14,7 +14,7 @@ describe(VideoFeature, () => {
   const READY = { playbackId: "abc123", policy: "public", status: "ready" };
 
   // The dynamic player renders only in the browser.
-  it("VideoFeature renders the copy and a poster to press", () => {
+  it("renders the copy and a poster to press", () => {
     const html = render({
       caption: "Recorded live",
       eyebrow: "Watch",
@@ -53,25 +53,22 @@ describe(VideoFeature, () => {
         title: null,
       },
     ],
-  ])(
-    "VideoFeature keeps the copy but drops the video with %s",
-    (_label, asset) => {
-      const html = render({
-        caption: "Recorded live",
-        eyebrow: "Watch",
-        title: "The tour",
-        video: { asset },
-      });
+  ])("keeps the copy but drops the video with %s", (_label, asset) => {
+    const html = render({
+      caption: "Recorded live",
+      eyebrow: "Watch",
+      title: "The tour",
+      video: { asset },
+    });
 
-      expect(html).toMatch(/Watch/u);
-      expect(html).toMatch(/The tour/u);
-      expect(html).toMatch(/Recorded live/u);
-      expect(html).not.toMatch(/Play video/u);
-      expect(html).not.toMatch(/image\.mux\.com/u);
-    }
-  );
+    expect(html).toMatch(/Watch/u);
+    expect(html).toMatch(/The tour/u);
+    expect(html).toMatch(/Recorded live/u);
+    expect(html).not.toMatch(/Play video/u);
+    expect(html).not.toMatch(/image\.mux\.com/u);
+  });
 
-  it("VideoFeature posters from the editor's chosen frame", () => {
+  it("posters from the editor's chosen frame", () => {
     const html = render({
       title: "The tour",
       video: { asset: { ...READY, thumbTime: 12.5 } },
@@ -83,7 +80,7 @@ describe(VideoFeature, () => {
   });
 
   // Autoplay skips the facade; the player renders only in the browser.
-  it("VideoFeature skips the facade when the editor asks for autoplay", () => {
+  it("skips the facade when the editor asks for autoplay", () => {
     const html = render({
       title: "The tour",
       video: { asset: READY, autoPlay: true },
@@ -93,7 +90,7 @@ describe(VideoFeature, () => {
     expect(html).toMatch(/The tour/u);
   });
 
-  it("VideoFeature reserves the box from Mux's aspect ratio", () => {
+  it("reserves the box from Mux's aspect ratio", () => {
     const html = render({
       title: "The tour",
       video: { asset: { ...READY, aspectRatio: "21:9" } },
@@ -103,7 +100,7 @@ describe(VideoFeature, () => {
   });
 
   // Keep stega for visible editable text; strip it from metadata and accessible names.
-  it("VideoFeature strips stega from the title it passes on", () => {
+  it("strips stega from the title it passes on", () => {
     const zeroWidth = "\u200B\u200C\u200B\u200C";
     const html = render({
       title: `The tour${zeroWidth}`,
@@ -116,7 +113,7 @@ describe(VideoFeature, () => {
     expect(html).toContain(zeroWidth);
   });
 
-  it("VideoFeature names the play button in the labels the site provides", () => {
+  it("names the play button in the labels the site provides", () => {
     const html = renderToStaticMarkup(
       <BlockLabelsProvider
         labels={{

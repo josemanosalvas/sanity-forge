@@ -11,17 +11,17 @@ const para = (text: string) => [
 ];
 
 describe(featureCardsIconToMarkdown, () => {
-  it("featureCardsIconToMarkdown returns empty string for a fully empty block", () => {
+  it("returns empty string for a fully empty block", () => {
     expect(featureCardsIconToMarkdown({}, {})).toBe("");
   });
 
-  it("featureCardsIconToMarkdown renders a section title alone", () => {
+  it("renders a section title alone", () => {
     expect(featureCardsIconToMarkdown({ title: "Features" }, {})).toBe(
       "## Features"
     );
   });
 
-  it("featureCardsIconToMarkdown renders eyebrow above the title", () => {
+  it("renders eyebrow above the title", () => {
     const result = featureCardsIconToMarkdown(
       { eyebrow: "Why us", title: "Features" },
       {}
@@ -29,7 +29,7 @@ describe(featureCardsIconToMarkdown, () => {
     expect(result).toBe("**Why us**\n\n## Features");
   });
 
-  it("featureCardsIconToMarkdown renders each card as an h3 section", () => {
+  it("renders each card as an h3 section", () => {
     const result = featureCardsIconToMarkdown(
       {
         cards: [
@@ -46,7 +46,7 @@ describe(featureCardsIconToMarkdown, () => {
     expect(result).toContain("Very secure.");
   });
 
-  it("featureCardsIconToMarkdown drops the icon field from output", () => {
+  it("drops the icon field from output", () => {
     const result = featureCardsIconToMarkdown(
       {
         cards: [{ _key: "c1", icon: "bolt", title: "Card" }],
@@ -56,7 +56,7 @@ describe(featureCardsIconToMarkdown, () => {
     expect(result).not.toContain("bolt");
   });
 
-  it("featureCardsIconToMarkdown still renders richText for a card with no title", () => {
+  it("still renders richText for a card with no title", () => {
     const result = featureCardsIconToMarkdown(
       {
         cards: [{ _key: "c1", richText: para("Body without heading.") }],
@@ -66,13 +66,13 @@ describe(featureCardsIconToMarkdown, () => {
     expect(result).toContain("Body without heading.");
   });
 
-  it("featureCardsIconToMarkdown handles null cards without throwing", () => {
+  it("handles null cards without throwing", () => {
     expect(() =>
       featureCardsIconToMarkdown({ cards: null, title: "T" }, {})
     ).not.toThrow();
   });
 
-  it("featureCardsIconToMarkdown escapes markdown chars in card title", () => {
+  it("escapes markdown chars in card title", () => {
     const result = featureCardsIconToMarkdown(
       {
         cards: [{ _key: "c1", title: "user_name [feature]" }],
@@ -82,7 +82,7 @@ describe(featureCardsIconToMarkdown, () => {
     expect(result).toContain("### user\\_name \\[feature\\]");
   });
 
-  it("featureCardsIconToMarkdown emits no HTML or JSX tags", () => {
+  it("emits no HTML or JSX tags", () => {
     const result = featureCardsIconToMarkdown(
       {
         cards: [{ _key: "c1", richText: para("Body."), title: "Card" }],

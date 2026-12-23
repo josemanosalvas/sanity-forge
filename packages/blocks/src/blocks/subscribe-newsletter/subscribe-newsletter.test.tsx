@@ -15,7 +15,7 @@ describe(SubscribeNewsletter, () => {
     expect(html).not.toContain('name="email"');
   });
 
-  it("SubscribeNewsletter renders text sections", () => {
+  it("renders text sections", () => {
     const html = renderToStaticMarkup(
       <SubscribeNewsletter
         action="/api/subscribe"

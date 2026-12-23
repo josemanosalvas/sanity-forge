@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { LogoCloud } from "./logo-cloud";
 
 describe(LogoCloud, () => {
-  it("LogoCloud renders the logos", () => {
+  it("renders the logos", () => {
     const html = renderToStaticMarkup(
       <LogoCloud
         logos={[
@@ -23,7 +23,7 @@ describe(LogoCloud, () => {
     expect(html).toContain('target="_blank"');
   });
 
-  it("LogoCloud renders logos without a link", () => {
+  it("renders logos without a link", () => {
     const html = renderToStaticMarkup(
       <LogoCloud
         logos={[
@@ -39,7 +39,7 @@ describe(LogoCloud, () => {
     expect(html).not.toContain("<a ");
   });
 
-  it("LogoCloud renders nothing when there are no logos", () => {
+  it("renders nothing when there are no logos", () => {
     const html = renderToStaticMarkup(<LogoCloud />);
 
     expect(html).toBe("");

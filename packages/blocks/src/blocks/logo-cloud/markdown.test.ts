@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { logoCloudToMarkdown } from "./markdown";
 
 describe(logoCloudToMarkdown, () => {
-  it("logoCloudToMarkdown returns empty string for a fully empty block", () => {
+  it("returns empty string for a fully empty block", () => {
     expect(logoCloudToMarkdown({}, {})).toBe("");
   });
 
-  it("logoCloudToMarkdown renders logos as an image list when a resolver is provided", () => {
+  it("renders logos as an image list when a resolver is provided", () => {
     const result = logoCloudToMarkdown(
       {
         logos: [{ _key: "l1", image: { alt: "Acme", id: "img1" } }],
@@ -17,7 +17,7 @@ describe(logoCloudToMarkdown, () => {
     expect(result).toContain("- ![Acme](https://cdn.example.com/img1.webp)");
   });
 
-  it("logoCloudToMarkdown wraps linked logos in a markdown link", () => {
+  it("wraps linked logos in a markdown link", () => {
     const result = logoCloudToMarkdown(
       {
         logos: [
@@ -31,7 +31,7 @@ describe(logoCloudToMarkdown, () => {
     );
   });
 
-  it("logoCloudToMarkdown falls back to alt text when no resolver is provided", () => {
+  it("falls back to alt text when no resolver is provided", () => {
     const result = logoCloudToMarkdown(
       { logos: [{ _key: "l1", image: { alt: "Acme", id: "img1" } }] },
       {}
@@ -40,7 +40,7 @@ describe(logoCloudToMarkdown, () => {
     expect(result).not.toContain("![");
   });
 
-  it("logoCloudToMarkdown skips logos with '#' href links", () => {
+  it("skips logos with '#' href links", () => {
     const result = logoCloudToMarkdown(
       {
         logos: [{ _key: "l1", href: "#", image: { alt: "Acme", id: "img1" } }],
@@ -51,7 +51,7 @@ describe(logoCloudToMarkdown, () => {
     expect(result).not.toContain("](#)");
   });
 
-  it("logoCloudToMarkdown emits no HTML or JSX tags", () => {
+  it("emits no HTML or JSX tags", () => {
     const result = logoCloudToMarkdown(
       {
         logos: [

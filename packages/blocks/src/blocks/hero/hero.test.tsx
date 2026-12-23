@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Hero } from "./hero";
 
 describe(Hero, () => {
-  it("Hero renders the title and button content", () => {
+  it("renders the title and button content", () => {
     const html = renderToStaticMarkup(
       <Hero
         badge="New"
@@ -33,7 +33,7 @@ describe(Hero, () => {
     expect(html).toMatch(/New/u);
   });
 
-  it("Hero renders without image when not provided", () => {
+  it("renders without image when not provided", () => {
     const html = renderToStaticMarkup(<Hero title="No image test" />);
 
     expect(html).toMatch(/No image test/u);
@@ -71,14 +71,14 @@ describe(Hero, () => {
     expect(later).toMatch(/<img[^>]*loading="lazy"/u);
   });
 
-  it("Hero falls back to the Mux still when no picture is set", () => {
+  it("falls back to the Mux still when no picture is set", () => {
     const html = renderToStaticMarkup(
       <Hero isFirst title="H" video={{ light: { mux: READY_MUX } }} />
     );
     expect(html).toContain("https://image.mux.com/abc123/thumbnail.webp");
   });
 
-  it("Hero renders one still per theme only when they differ", () => {
+  it("renders one still per theme only when they differ", () => {
     const shared = renderToStaticMarkup(
       <Hero
         isFirst

@@ -11,11 +11,11 @@ const para = (text: string) => [
 ];
 
 describe(ctaToMarkdown, () => {
-  it("ctaToMarkdown returns empty string for a fully empty block", () => {
+  it("returns empty string for a fully empty block", () => {
     expect(ctaToMarkdown({}, {})).toBe("");
   });
 
-  it("ctaToMarkdown renders eyebrow, title, and richText joined by blank lines", () => {
+  it("renders eyebrow, title, and richText joined by blank lines", () => {
     const result = ctaToMarkdown(
       {
         eyebrow: "New",
@@ -27,17 +27,17 @@ describe(ctaToMarkdown, () => {
     expect(result).toBe("**New**\n\n## Launch\n\nGet started today.");
   });
 
-  it("ctaToMarkdown escapes markdown chars in eyebrow", () => {
+  it("escapes markdown chars in eyebrow", () => {
     const result = ctaToMarkdown({ eyebrow: "#1 _Pick_" }, {});
     expect(result).toBe("**\\#1 \\_Pick\\_**");
   });
 
-  it("ctaToMarkdown escapes markdown chars in title", () => {
+  it("escapes markdown chars in title", () => {
     const result = ctaToMarkdown({ title: "user_name & [more]" }, {});
     expect(result).toBe("## user\\_name & \\[more\\]");
   });
 
-  it("ctaToMarkdown renders buttons as a Markdown list", () => {
+  it("renders buttons as a Markdown list", () => {
     const result = ctaToMarkdown(
       {
         buttons: [
@@ -53,13 +53,13 @@ describe(ctaToMarkdown, () => {
     expect(result).not.toContain("(#)");
   });
 
-  it("ctaToMarkdown handles undefined richText without throwing", () => {
+  it("handles undefined richText without throwing", () => {
     expect(() =>
       ctaToMarkdown({ richText: undefined, title: "T" }, {})
     ).not.toThrow();
   });
 
-  it("ctaToMarkdown emits no HTML or JSX tags", () => {
+  it("emits no HTML or JSX tags", () => {
     const result = ctaToMarkdown(
       { eyebrow: "E", richText: para("Body."), title: "T" },
       {}

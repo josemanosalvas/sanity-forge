@@ -11,17 +11,17 @@ const para = (text: string) => [
 ];
 
 describe(subscribeNewsletterToMarkdown, () => {
-  it("subscribeNewsletterToMarkdown returns empty string for a fully empty block", () => {
+  it("returns empty string for a fully empty block", () => {
     expect(subscribeNewsletterToMarkdown({}, {})).toBe("");
   });
 
-  it("subscribeNewsletterToMarkdown renders title only", () => {
+  it("renders title only", () => {
     expect(subscribeNewsletterToMarkdown({ title: "Subscribe" }, {})).toBe(
       "## Subscribe"
     );
   });
 
-  it("subscribeNewsletterToMarkdown renders title and subTitle, and omits the form's helperText like the page does", () => {
+  it("renders title and subTitle, and omits the form's helperText like the page does", () => {
     const result = subscribeNewsletterToMarkdown(
       {
         helperText: para("Unsubscribe by email."),
@@ -33,7 +33,7 @@ describe(subscribeNewsletterToMarkdown, () => {
     expect(result).toBe("## Release notes\n\nGet weekly updates.");
   });
 
-  it("subscribeNewsletterToMarkdown escapes markdown chars in title", () => {
+  it("escapes markdown chars in title", () => {
     const result = subscribeNewsletterToMarkdown(
       { title: "Subscribe to #updates" },
       {}
@@ -41,7 +41,7 @@ describe(subscribeNewsletterToMarkdown, () => {
     expect(result).toBe("## Subscribe to \\#updates");
   });
 
-  it("subscribeNewsletterToMarkdown handles undefined subTitle and helperText", () => {
+  it("handles undefined subTitle and helperText", () => {
     expect(() =>
       subscribeNewsletterToMarkdown(
         { helperText: undefined, subTitle: undefined, title: "Sub" },
@@ -50,7 +50,7 @@ describe(subscribeNewsletterToMarkdown, () => {
     ).not.toThrow();
   });
 
-  it("subscribeNewsletterToMarkdown emits no form or input markup", () => {
+  it("emits no form or input markup", () => {
     const result = subscribeNewsletterToMarkdown(
       { subTitle: para("Enter your email."), title: "Subscribe" },
       {}
