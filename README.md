@@ -6,7 +6,7 @@ The example configuration has two sites. Brand A serves English, German, and Fre
 
 The template runs on Next.js 16 with Cache Components and Sanity 6, in a pnpm and Turborepo workspace. It ships ten page-builder blocks, Visual Editing and draft previews for each site, cache invalidation on publish, per-site sitemaps and robots files, and a Storybook for the blocks and UI components.
 
-Studio workspaces filter the editing interface. They do not restrict access to documents in the dataset. Use this setup for sites managed by one team. Public datasets expose all published documents through the Sanity API.
+Studio workspaces only filter what editors see. They do not restrict access to documents in the dataset, and a public dataset serves all published documents through the Sanity API. Use this setup for sites run by one team.
 
 ## Run locally
 
