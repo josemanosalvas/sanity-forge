@@ -2,7 +2,7 @@
   "name": "sanity-forge",
   "version": "0.1.0",
   "private": true,
-  "description": "Next.js + Sanity template for related, multilingual content sites.",
+  "description": "Next.js + Sanity template for multi-site, multilingual content sites",
   "license": "MIT",
   "type": "module",
   "scripts": {
