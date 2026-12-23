@@ -37,7 +37,7 @@ The newsletter block renders a form only when it receives an `action` or `onSubm
 
 [`BlockLabelsProvider`](../packages/blocks/src/components/block-labels.tsx) supplies translated control labels and accessibility text. The web layout uses the `blocks` namespace in [`messages/`](../packages/internationalization/messages/). Without a provider, Storybook and tests use the English defaults.
 
-Blocks export Markdown serializers. The web app has no Markdown HTTP route.
+[`pageBuilderToMarkdown`](../packages/blocks/src/lib/page-builder-to-markdown.ts) turns a page's blocks into Markdown with each block's serializer. The web app does not call it and has no Markdown route.
 
 ## Previews and caching
 
