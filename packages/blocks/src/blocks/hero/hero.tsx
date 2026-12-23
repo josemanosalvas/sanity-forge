@@ -19,7 +19,7 @@ import type { HeroVideoData, HeroVideoVariant } from "./hero-video";
 import { HeroVideo } from "./hero-video";
 import { isMuxPath, mediaTypeOf } from "./media-type";
 
-export interface HeroBlockProps {
+export interface HeroProps {
   badge?: string | null;
   buttons?: ButtonProps[] | null;
   dataSanity?: string;
@@ -146,7 +146,7 @@ const HeroPosters = ({
   );
 };
 
-export const HeroBlock = ({
+export const Hero = ({
   title,
   buttons,
   badge,
@@ -155,7 +155,7 @@ export const HeroBlock = ({
   isFirst,
   repeatKey,
   video,
-}: Readonly<HeroBlockProps>) => {
+}: Readonly<HeroProps>) => {
   const banner = (
     <>
       <HeroPosters eager={isFirst} video={video} />

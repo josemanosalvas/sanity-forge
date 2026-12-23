@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { buttons, paragraph, placeholderImage } from "../../testing/fixtures";
-import { CTABlock } from "./cta";
+import { Cta } from "./cta";
 
 const meta = {
   args: {
@@ -12,11 +12,11 @@ const meta = {
     ),
     title: "Configure your first site",
   },
-  component: CTABlock,
+  component: Cta,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
   title: "blocks/CTA",
-} satisfies Meta<typeof CTABlock>;
+} satisfies Meta<typeof Cta>;
 
 export default meta;
 

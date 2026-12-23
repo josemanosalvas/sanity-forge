@@ -52,7 +52,7 @@ const FeatureCardItem = ({ card }: Readonly<{ card: FeatureCard }>) => {
   );
 };
 
-export const FeatureCardsWithIcon = ({
+export const FeatureCardsIcon = ({
   eyebrow,
   title,
   richText,

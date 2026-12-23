@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { buttons, MUX_SAMPLE, paragraph } from "../../testing/fixtures";
-import { HeroBlock } from "./hero";
+import { Hero } from "./hero";
 
 const meta = {
   args: {
@@ -13,11 +13,11 @@ const meta = {
     ),
     title: "Multi-site, multilingual Sanity + Next.js",
   },
-  component: HeroBlock,
+  component: Hero,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
   title: "blocks/Hero",
-} satisfies Meta<typeof HeroBlock>;
+} satisfies Meta<typeof Hero>;
 
 export default meta;
 

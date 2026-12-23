@@ -2,10 +2,10 @@ import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { CTABlock } from "../blocks/cta/cta";
+import { Cta } from "../blocks/cta/cta";
 import { FaqAccordion } from "../blocks/faq-accordion/faq-accordion";
-import { FeatureCardsWithIcon } from "../blocks/feature-cards-icon/feature-cards-icon";
-import { HeroBlock } from "../blocks/hero/hero";
+import { FeatureCardsIcon } from "../blocks/feature-cards-icon/feature-cards-icon";
+import { Hero } from "../blocks/hero/hero";
 import { LogoCloud } from "../blocks/logo-cloud/logo-cloud";
 import { ShowcaseGrid } from "../blocks/showcase-grid/showcase-grid";
 import { SocialGrid } from "../blocks/social-grid/social-grid";
@@ -66,7 +66,7 @@ describe(sectionRepeatKeys, () => {
 // The bare ids are what editors and other sites already link to (`/about#faq`).
 // Showcase renders its section in two places: with and without items.
 const SECTIONS: [string, string, (repeatKey?: string) => ReactElement][] = [
-  ["cta", "cta", (repeatKey) => <CTABlock repeatKey={repeatKey} title="T" />],
+  ["cta", "cta", (repeatKey) => <Cta repeatKey={repeatKey} title="T" />],
   [
     "faq",
     "faq",
@@ -75,13 +75,9 @@ const SECTIONS: [string, string, (repeatKey?: string) => ReactElement][] = [
   [
     "features",
     "features",
-    (repeatKey) => <FeatureCardsWithIcon repeatKey={repeatKey} title="T" />,
+    (repeatKey) => <FeatureCardsIcon repeatKey={repeatKey} title="T" />,
   ],
-  [
-    "hero",
-    "hero",
-    (repeatKey) => <HeroBlock repeatKey={repeatKey} title="T" />,
-  ],
+  ["hero", "hero", (repeatKey) => <Hero repeatKey={repeatKey} title="T" />],
   [
     "logo-cloud",
     "logo-cloud",

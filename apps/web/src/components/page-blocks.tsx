@@ -1,8 +1,8 @@
 import { BlockErrorBoundary } from "@repo/blocks/components/block-error";
-import { CTABlock } from "@repo/blocks/cta";
+import { Cta } from "@repo/blocks/cta";
 import { FaqAccordion } from "@repo/blocks/faq-accordion";
-import { FeatureCardsWithIcon } from "@repo/blocks/feature-cards-icon";
-import { HeroBlock } from "@repo/blocks/hero";
+import { FeatureCardsIcon } from "@repo/blocks/feature-cards-icon";
+import { Hero } from "@repo/blocks/hero";
 import { sectionRepeatKeys } from "@repo/blocks/lib/section-id";
 import { LogoCloud } from "@repo/blocks/logo-cloud";
 import { RichTextBlock } from "@repo/blocks/rich-text-block";
@@ -28,14 +28,14 @@ const renderBlock = (
 ): ReactNode => {
   switch (block._type) {
     case "cta": {
-      return <CTABlock {...block} repeatKey={repeatKey} />;
+      return <Cta {...block} repeatKey={repeatKey} />;
     }
     case "faqAccordion": {
       return <FaqAccordion {...block} repeatKey={repeatKey} />;
     }
     case "hero": {
       return (
-        <HeroBlock
+        <Hero
           {...block}
           dataSanity={dataSanity}
           isFirst={isFirst}
@@ -44,7 +44,7 @@ const renderBlock = (
       );
     }
     case "featureCardsIcon": {
-      return <FeatureCardsWithIcon {...block} repeatKey={repeatKey} />;
+      return <FeatureCardsIcon {...block} repeatKey={repeatKey} />;
     }
     case "subscribeNewsletter": {
       return <SubscribeNewsletter {...block} repeatKey={repeatKey} />;

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { paragraph } from "../../testing/fixtures";
-import { FeatureCardsWithIcon } from "./feature-cards-icon";
+import { FeatureCardsIcon } from "./feature-cards-icon";
 
 const meta = {
   args: {
@@ -35,11 +35,11 @@ const meta = {
     richText: paragraph("Each site uses the same routing and rendering code."),
     title: "How the sites share one app",
   },
-  component: FeatureCardsWithIcon,
+  component: FeatureCardsIcon,
   parameters: { layout: "fullscreen" },
   tags: ["autodocs"],
   title: "blocks/Feature Cards (Icon)",
-} satisfies Meta<typeof FeatureCardsWithIcon>;
+} satisfies Meta<typeof FeatureCardsIcon>;
 
 export default meta;
 

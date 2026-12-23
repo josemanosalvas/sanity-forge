@@ -19,7 +19,7 @@ export interface CtaUsedByTeams {
   title?: string | null;
 }
 
-export interface CtaBlockProps {
+export interface CtaProps {
   buttons?: ButtonProps[] | null;
   eyebrow?: string | null;
   repeatKey?: string;
@@ -40,14 +40,14 @@ const UsedByTeamsLogo = ({ logo }: Readonly<{ logo: CtaUsedByTeamsLogo }>) => (
   />
 );
 
-export const CTABlock = ({
+export const Cta = ({
   richText,
   title,
   eyebrow,
   buttons,
   repeatKey,
   usedByTeams,
-}: Readonly<CtaBlockProps>) => {
+}: Readonly<CtaProps>) => {
   const logos = usedByTeams?.logos?.filter((logo) => logo.image?.id) ?? [];
   const hasLogos = logos.length > 0;
 
