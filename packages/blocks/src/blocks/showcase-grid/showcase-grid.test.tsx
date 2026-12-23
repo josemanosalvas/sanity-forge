@@ -33,7 +33,7 @@ describe(ShowcaseGrid, () => {
     expect(cardKeys(html)).toStrictEqual(["b", "c"]);
   });
 
-  it("honours an explicit featured flag", () => {
+  it("honors an explicit featured flag", () => {
     const html = renderToStaticMarkup(
       <ShowcaseGrid
         items={[item("a"), item("b", { featured: true }), item("c")]}

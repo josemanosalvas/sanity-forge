@@ -80,8 +80,8 @@ const ogUrl = (metadata: Metadata) =>
   (metadata.openGraph?.images as { url: string }[] | undefined)?.[0]?.url;
 
 describe(pageMetadata, () => {
-  it("the hotspot moves the card's crop off centre", () => {
-    const centred = ogUrl(
+  it("the hotspot moves the card's crop off center", () => {
+    const centered = ogUrl(
       pageMetadata(context, page({ ogImage: ogImage() }), settings())
     );
     const low = ogUrl(
@@ -91,7 +91,7 @@ describe(pageMetadata, () => {
         settings()
       )
     );
-    expect(centred).toContain("rect=0,30,1600,840");
+    expect(centered).toContain("rect=0,30,1600,840");
     expect(low).toContain("rect=0,60,1600,840");
     expect(low).toContain("w=1200");
     expect(low).toContain("h=630");

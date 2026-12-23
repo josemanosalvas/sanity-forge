@@ -32,14 +32,14 @@ describe("hero/media-type", () => {
     );
   });
 
-  it("an unrecognised mediaType falls back to inference", () => {
+  it("an unrecognized mediaType falls back to inference", () => {
     expect(mediaTypeOf({ mediaType: "cloudflare", mux: READY_MUX })).toBe(
       "mux"
     );
     expect(mediaTypeOf({ mediaType: "", mux: null })).toBe("sanity");
   });
 
-  it("the progressive-MP4 path is recognised and counts as Mux", () => {
+  it("the progressive-MP4 path is recognized and counts as Mux", () => {
     expect(mediaTypeOf({ mediaType: "mux-mp4", mux: READY_MUX })).toBe(
       "mux-mp4"
     );

@@ -34,7 +34,7 @@ export const ogImageUrl = (
       asset: { _ref: id },
       ...(image.crop && { crop: image.crop }),
       ...(image.hotspot && {
-        // The projection keeps only the centre; the builder requires dimensions too.
+        // The projection keeps only the center; the builder requires dimensions too.
         hotspot: { ...image.hotspot, height: 1, width: 1 },
       }),
     })

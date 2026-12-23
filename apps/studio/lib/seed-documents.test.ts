@@ -184,12 +184,12 @@ describe(buildSeedDocuments, () => {
     expect(documents.flatMap(duplicateKeyPaths)).toStrictEqual([]);
   });
 
-  it("credits Wikipedia on every page and links the licence from every footer", () => {
+  it("credits Wikipedia on every page and links the license from every footer", () => {
     const documents = build();
     const uncredited = documents
       .filter((document) => document._type === "page")
       .filter((page) => !plainText(page).includes("CC BY-SA 4.0"));
-    const footersWithoutLicence = documents
+    const footersWithoutLicense = documents
       .filter((document) => document._type === "footer")
       .filter(
         (footer) =>
@@ -198,7 +198,7 @@ describe(buildSeedDocuments, () => {
           )
       );
     expect(uncredited).toStrictEqual([]);
-    expect(footersWithoutLicence).toStrictEqual([]);
+    expect(footersWithoutLicense).toStrictEqual([]);
   });
 
   it("refuses a locale the site does not serve, and a language without a slug", () => {

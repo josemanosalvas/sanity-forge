@@ -230,7 +230,7 @@ describe("the committed seed dataset", () => {
     ).toStrictEqual([]);
   });
 
-  it("credits Wikipedia on every page and links both licences from every footer", () => {
+  it("credits Wikipedia on every page and links both licenses from every footer", () => {
     const uncredited = documents
       .filter((document) => document._type === "page")
       .filter((document) => !plainText(document).includes("CC BY-SA 4.0"))
