@@ -73,7 +73,7 @@ export const getDynamicFetchOptions =
     return { perspective: perspective ?? "drafts", stega: true, variant };
   };
 
-// For usage within `generateStaticParams`
+/** Published read for `generateStaticParams`, cached and never stega-encoded. */
 export const sanityFetchStaticParams = async <
   const QueryString extends string,
 >({
@@ -93,7 +93,7 @@ export const sanityFetchStaticParams = async <
   return { data };
 };
 
-// For usage within `generateMetadata`, `generateViewport` and metadata routes.
+/** Cached read for `generateMetadata`, `generateViewport` and metadata routes, never stega-encoded. */
 export const sanityFetchMetadata = async <const QueryString extends string>({
   query,
   params = {},
