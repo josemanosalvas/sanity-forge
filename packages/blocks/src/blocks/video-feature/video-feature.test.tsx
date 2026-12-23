@@ -37,7 +37,7 @@ describe(VideoFeature, () => {
       "a failed encode",
       { playbackId: "abc123", policy: "public", status: "errored" },
     ],
-    // Signed and DRM playback needs a JWT this starter never mints.
+    // Signed and DRM playback needs a JWT this template never mints.
     [
       "a non-public playback policy",
       { playbackId: "abc123", policy: "signed", status: "ready" },
