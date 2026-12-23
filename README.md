@@ -4,13 +4,22 @@ Sanity Forge is a Next.js and Sanity template for sites that share a codebase an
 
 The example configuration has two sites. Brand A serves English, German, and French. Brand B serves English and German. Both use the blocks in `packages/blocks`.
 
+The template runs on Next.js 16 with Cache Components and Sanity 6, in a pnpm and Turborepo workspace. It ships ten page-builder blocks, Visual Editing and draft previews for each site, cache invalidation on publish, per-site sitemaps and robots files, and a Storybook for the blocks and UI components.
+
 Studio workspaces filter the editing interface. They do not restrict access to documents in the dataset. Use this setup for sites managed by one team. Public datasets expose all published documents through the Sanity API.
 
 ## Run locally
 
 Use pnpm 12.9.1, the version pinned in `package.json`. pnpm downloads Node 24 for the workspace. If you use Corepack to start pnpm, use Corepack 0.34.5 or newer.
 
-1. Install dependencies and copy the environment examples.
+1. Create your repository from the template and clone it.
+
+   ```sh
+   gh repo create my-sites --template josemanosalvas/sanity-forge --private --clone
+   cd my-sites
+   ```
+
+2. Install dependencies and copy the environment examples.
 
    ```sh
    pnpm install
@@ -18,7 +27,7 @@ Use pnpm 12.9.1, the version pinned in `package.json`. pnpm downloads Node 24 fo
    cp apps/web/.env.example apps/web/.env
    ```
 
-2. Set the Sanity project ID and dataset in both files. The examples use `production`. Use a separate dataset for development.
+3. Set the Sanity project ID and dataset in both files. The examples use `production`. Use a separate dataset for development.
 
    To create one in your configured project, run:
 
@@ -29,9 +38,9 @@ Use pnpm 12.9.1, the version pinned in `package.json`. pnpm downloads Node 24 fo
 
    Set `SANITY_STUDIO_DATASET=development` in the Studio file and `NEXT_PUBLIC_SANITY_DATASET=development` in the web file.
 
-3. Create a Viewer token in the Sanity project's API settings. Set `SANITY_API_READ_TOKEN` in `apps/web/.env`. The web app requires this token for Sanity Live and previews. Authenticated Draft Mode sessions receive it in the browser, so use a Viewer token.
+4. Create a Viewer token in the Sanity project's API settings. Set `SANITY_API_READ_TOKEN` in `apps/web/.env`. The web app requires this token for Sanity Live and previews. Authenticated Draft Mode sessions receive it in the browser, so use a Viewer token.
 
-4. Add the local origins to the Sanity project's CORS configuration with credentials enabled.
+5. Add the local origins to the Sanity project's CORS configuration with credentials enabled.
 
    ```sh
    pnpm --filter studio exec sanity cors add http://localhost:3333 --credentials
@@ -40,7 +49,7 @@ Use pnpm 12.9.1, the version pinned in `package.json`. pnpm downloads Node 24 fo
    pnpm --filter studio exec sanity cors add http://brand-b.localhost:3000 --credentials
    ```
 
-5. Generate types and start the apps.
+6. Generate types and start the apps.
 
    ```sh
    pnpm typegen
