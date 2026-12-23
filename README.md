@@ -73,7 +73,6 @@ The guides cover the remaining workflows:
 - [Development](docs/development.md) covers adding sites and blocks, importing demo content, and running checks.
 - [Content and rendering](docs/content-model.md) describes document scope, localized links, previews, caching, and browser integrations.
 - [Deployment](docs/deployment.md) covers Vercel, Studio, publish invalidation, and CI configuration.
-- [Documentation inventory](docs/documentation.md) lists the documentation and prose sources in the repository.
 - [AGENTS.md](AGENTS.md) contains the repository's coding and validation rules.
 
 ## License

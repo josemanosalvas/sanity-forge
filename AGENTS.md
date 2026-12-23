@@ -62,4 +62,4 @@ Use concise, action-oriented commit subjects. Explain behavior changes, link rel
 
 Copy each app's `.env.example` to `.env` and configure Sanity locally. Never commit tokens. Keep site domains and locales in `packages/internationalization/src/sites.ts`. Studio workspace filters organize content but do not enforce tenant permissions.
 
-Setup and operational instructions are linked from [README.md](README.md). [Documentation inventory](docs/documentation.md) lists the prose sources, including schema help and Storybook examples.
+Setup and operational instructions are linked from [README.md](README.md).
