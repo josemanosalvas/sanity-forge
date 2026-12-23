@@ -14,10 +14,10 @@ out/
 dist/
 build/
 storybook-static/
+next-env.d.ts
 .sanity/
 # Sanity Function bundles
 .build/
-next-env.d.ts
 
 # Generated
 *.tsbuildinfo
@@ -49,10 +49,11 @@ yarn-error.log*
 # OS / editor
 .DS_Store
 Thumbs.db
-*.pem
 .idea
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
 
+# Local keys and stores
+*.pem
 .pnpm-store/
